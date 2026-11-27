@@ -4,6 +4,20 @@
 
 InsightAI is an AI-powered business analytics application that helps users analyze sales data, identify business trends, generate insights through natural-language questions, and create automated PDF reports.
 
+## Application Screenshots
+
+### Interactive Dashboard
+![InsightAI Dashboard](screenshots/dashboard.png)
+
+### AI Business Analyst
+![AI Business Analyst](screenshots/ai-analyst.png)
+
+### Automated PDF Reports
+![PDF Reports](screenshots/pdf-report.png)
+
+### Report Visualizations
+![Report Charts](screenshots/report-charts.png)
+
 ## Key Features
 
 - **Data Upload & Validation:** Upload CSV datasets with automated validation and data-quality checks.
