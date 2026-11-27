@@ -8,7 +8,7 @@ The application combines traditional data analytics with Generative AI to provid
 
 ## 🌐 Live Demo
 
-🚀 **[Launch InsightAI — Live Application](ADD_YOUR_STREAMLIT_URL_HERE)**
+🚀 **[Launch InsightAI — Live Application]https://insightai-kl58svfymvi6jwcj5hmkay.streamlit.app/**
 
 Upload a compatible sales CSV dataset and explore interactive dashboards, AI-powered business insights, and automated PDF reports.
 
