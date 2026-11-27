@@ -6,6 +6,16 @@ InsightAI is an AI-powered sales analytics application that helps businesses und
 
 Built using Python, Streamlit, Plotly and Google Gemini, the application combines traditional business intelligence with Generative AI to simplify sales analysis and reporting.
 
+## 🌐 Live Demo
+
+**Try InsightAI directly in your browser!**
+
+🚀 [Launch InsightAI — Live Application](https://https://insightai-kl58svfymvi6jwcj5hmkay.streamlit.app/)
+
+Upload a compatible sales CSV dataset and explore interactive dashboards, AI-powered business insights and automated PDF reports.
+
+*Note: The application requires a sales dataset containing the seven mandatory columns listed in the Dataset Requirements section.*
+
 ## 🚀 Key Features
 
 - **Sales Data Upload & Validation:** Upload CSV sales datasets with automated column and data-type validation.
