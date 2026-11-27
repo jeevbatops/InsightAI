@@ -1,2 +1,8 @@
-reportlab
+streamlit
+pandas
+numpy
+plotly
 matplotlib
+reportlab
+google-genai
+python-dotenv
