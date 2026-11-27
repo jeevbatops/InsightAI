@@ -1,63 +1,82 @@
-# 📊 InsightAI — AI-Powered Sales Business Analyst
+# InsightAI — AI-Powered Sales Business Analyst
 
-**Transform sales data into actionable business insights using Python, interactive analytics and Generative AI.**
+**Transform raw sales data into meaningful business insights using Python, interactive dashboards, and Generative AI.**
 
-InsightAI is an AI-powered sales analytics application that helps businesses understand sales performance, identify trends, evaluate profitability and generate data-driven insights through natural-language conversations.
+InsightAI is an AI-powered sales analytics application designed to help businesses understand their sales performance, identify trends, detect potential risks, and make data-driven decisions.
 
-Built using Python, Streamlit, Plotly and Google Gemini, the application combines traditional business intelligence with Generative AI to simplify sales analysis and reporting.
+The application combines traditional data analytics with Generative AI to provide interactive visualizations, conversational business insights, and downloadable PDF reports.
 
 ## 🌐 Live Demo
 
-**Try InsightAI directly in your browser!**
+🚀 **[Launch InsightAI — Live Application](ADD_YOUR_STREAMLIT_URL_HERE)**
 
-🚀 [Launch InsightAI — Live Application](https://https://insightai-kl58svfymvi6jwcj5hmkay.streamlit.app/)
+Upload a compatible sales CSV dataset and explore interactive dashboards, AI-powered business insights, and automated PDF reports.
 
-Upload a compatible sales CSV dataset and explore interactive dashboards, AI-powered business insights and automated PDF reports.
+## 📌 Project Overview
 
-*Note: The application requires a sales dataset containing the seven mandatory columns listed in the Dataset Requirements section.*
+Businesses generate large volumes of sales data, but extracting meaningful insights often requires technical knowledge and time-consuming analysis.
 
-## 🚀 Key Features
+InsightAI simplifies this process by allowing users to upload sales datasets and automatically generate:
 
-- **Sales Data Upload & Validation:** Upload CSV sales datasets with automated column and data-type validation.
-- **Interactive Dashboard:** Monitor revenue, profit, profit margins, average order value and sales quantity.
-- **Regional Analysis:** Compare revenue performance across different geographical regions.
-- **Product Analysis:** Identify top-performing products and compare product revenue.
-- **Time-Series Analysis:** Explore monthly revenue trends and sales performance.
-- **AI Business Analyst:** Ask questions about sales performance in natural language using Google Gemini.
-- **Conversational Analysis:** Maintain contextual conversations with the AI analyst.
-- **Automated PDF Reports:** Generate downloadable business reports containing executive summaries, KPIs, visualizations and risk analysis.
-- **Loss-Making Transaction Detection:** Identify transactions generating negative profit.
+- Key business performance indicators.
+- Regional and product-level sales analysis.
+- Monthly revenue trends.
+- Identification of loss-making transactions.
+- AI-generated business insights through natural language questions.
+- Downloadable PDF business reports.
 
-## 📂 Dataset Requirements
+The goal is to make sales analytics more accessible through an intuitive, AI-powered interface.
 
-InsightAI is currently designed specifically for **sales transaction datasets in CSV format**.
+## ✨ Key Features
 
-Every uploaded dataset must contain the following seven mandatory columns:
+### 1. Interactive Sales Dashboard
+- Total Revenue, Total Profit, Profit Margin, Average Order Value, and Quantity Sold.
+- Revenue analysis by region.
+- Product-wise revenue comparison.
+- Monthly revenue trends.
+- Identification of loss-making transactions.
+- Interactive charts and data tables.
 
-| Column | Description | Expected Type |
-|---|---|---|
-| `Order_ID` | Unique transaction identifier | Text |
-| `Order_Date` | Date of transaction | Date |
-| `Product` | Product name or category | Text |
-| `Region` | Sales region | Text |
-| `Quantity` | Units sold | Numeric |
-| `Revenue` | Revenue generated | Numeric |
-| `Profit` | Profit or loss generated | Numeric |
+### 2. AI Business Analyst
+- Ask questions about your sales performance using natural language.
+- Identify the highest-performing regions and products.
+- Understand revenue and profitability trends.
+- Generate actionable business recommendations.
+- Maintain conversational context for follow-up questions.
 
-### Data Format Guidelines
+### 3. Automated PDF Reports
+- Generate downloadable business reports.
+- Executive summary and key performance indicators.
+- Regional and product performance analysis.
+- Monthly revenue analysis.
+- Loss-making transaction observations.
+- Visual charts and supporting tables.
 
-- Supported file format: `.csv`
-- Column names must match the required names exactly.
-- Date values must be valid.
-- Quantity, Revenue and Profit must contain numeric values.
-- Additional columns are permitted.
-- All seven mandatory columns must be present.
+### 4. Dataset Validation
+- Validates uploaded CSV files.
+- Checks mandatory columns and data types.
+- Detects missing and invalid data.
+- Provides meaningful error messages for incompatible datasets.
 
-**Note:** Employee, marketing, customer and other unrelated datasets are not supported.
+## 📊 Dataset Requirements
 
-### Sample Dataset
+InsightAI is specifically designed for **sales datasets**.
 
-A sample sales dataset is available in `data/sample_sales.csv` for testing the application.
+Uploaded CSV files must contain the following seven columns:
+
+| Column | Description |
+|---|---|
+| Order_ID | Unique order identifier |
+| Order_Date | Date of the transaction |
+| Product | Product purchased |
+| Region | Sales region |
+| Quantity | Number of units sold |
+| Revenue | Revenue generated |
+| Profit | Profit earned or loss incurred |
+
+Additional columns are permitted, but the seven mandatory columns must be present.
+
+**Sample dataset:** `data/sample_sales.csv`
 
 ## 🛠️ Technology Stack
 
@@ -65,12 +84,14 @@ A sample sales dataset is available in `data/sample_sales.csv` for testing the a
 |---|---|
 | Programming Language | Python |
 | Data Analysis | Pandas, NumPy |
-| Data Visualization | Plotly, Matplotlib |
-| Application Framework | Streamlit |
+| Visualization | Plotly, Matplotlib |
+| Frontend | Streamlit |
 | Generative AI | Google Gemini API |
 | PDF Generation | ReportLab |
-| Environment Management | Python Virtual Environment, python-dotenv |
+| Environment Management | Python venv, python-dotenv |
+| Testing | Pytest |
 | Version Control | Git, GitHub |
+| Deployment | Streamlit Community Cloud |
 
 ## 📁 Project Structure
 
@@ -78,6 +99,7 @@ A sample sales dataset is available in `data/sample_sales.csv` for testing the a
 InsightAI/
 │
 ├── app.py
+├── check_models.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
@@ -86,19 +108,25 @@ InsightAI/
 │   └── sample_sales.csv
 │
 ├── src/
+│   ├── data_loader.py
+│   ├── data_analyzer.py
+│   ├── visualizations.py
 │   ├── ai_engine.py
 │   ├── context_builder.py
-│   ├── data_analyzer.py
-│   ├── data_loader.py
-│   ├── report_generator.py
-│   └── visualizations.py
+│   └── report_generator.py
 │
 ├── tests/
+│   ├── test_ai_connection.py
 │   ├── test_analyzer.py
-│   ├── test_loader.py
+│   ├── test_business_insight.py
 │   ├── test_context.py
+│   ├── test_executive_summary.py
+│   ├── test_loader.py
+│   ├── test_pdf_charts.py
 │   ├── test_report.py
-│   └── ...
+│   └── test_visualizations.py
+│
+├── reports/
 │
 └── screenshots/
     ├── dashboard.png
@@ -106,34 +134,56 @@ InsightAI/
     └── pdf-report.png
 ```
 
-## ⚙️ Installation & Setup
+## 🖥️ Application Screenshots
 
-### 1. Clone the Repository
+### Sales Dashboard
+
+![Sales Dashboard](screenshots/dashboard.png)
+
+### AI Business Analyst
+
+![AI Business Analyst](screenshots/ai-analyst.png)
+
+### Automated PDF Report
+
+![PDF Report](screenshots/pdf-report.png)
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later.
+- Git.
+- Google Gemini API key.
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/jeevbatops/InsightAI.git
 cd InsightAI
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it using Git Bash:
+### 3. Activate the environment
+
+**Git Bash (Windows):**
 
 ```bash
 source .venv/Scripts/activate
 ```
 
-### 3. Install Dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Google Gemini API
+### 5. Configure the Gemini API key
 
 Create a `.env` file in the project root:
 
@@ -141,11 +191,9 @@ Create a `.env` file in the project root:
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Obtain an API key from [Google AI Studio](https://aistudio.google.com/).
+Replace the placeholder with your own API key.
 
-Never upload your API key or `.env` file to GitHub.
-
-### 5. Run the Application
+### 6. Run the application
 
 ```bash
 streamlit run app.py
@@ -155,33 +203,47 @@ The application will open in your browser.
 
 ## 🧪 Testing
 
+The project includes automated tests for its core components.
+
 Run the test suite using:
 
 ```bash
 python -m pytest -v
 ```
 
-## 🎯 Project Objective
+To check Python syntax across the application:
 
-The objective of InsightAI is to demonstrate how Business Intelligence and Generative AI can work together to improve sales analysis, make business data more accessible and support informed decision-making.
+```bash
+python -m compileall app.py src tests
+```
 
-The project combines data processing, KPI development, interactive visualization, conversational AI and automated reporting into a single application.
+## 🎯 Project Objectives
+
+- Demonstrate practical application of Python in business analytics.
+- Combine traditional data analysis with Generative AI.
+- Simplify business intelligence through conversational analytics.
+- Automate the generation of business performance reports.
+- Build an end-to-end analytics application suitable for real-world business scenarios.
 
 ## 🔮 Future Enhancements
 
-- Advanced sales forecasting.
-- Customer purchasing behaviour analysis.
-- Sales anomaly detection.
-- More customizable PDF reports.
-- Advanced profitability and performance analysis.
-- Additional sales data integrations.
+- Advanced forecasting and predictive sales analytics.
+- More sophisticated anomaly detection.
+- Comparative analysis across multiple reporting periods.
+- Enhanced AI-driven recommendations.
+- Additional business performance metrics.
 
 ## 👨‍💻 Author
 
 **Jeevan S Chowdary**
 
-MBA — Business Intelligence & Analytics
+MBA — Business Intelligence & Analytics  
+B.Tech — Computer Science and Engineering
 
-GitHub: [@jeevbatops](https://github.com/jeevbatops)
+**GitHub:** [jeevbatops](https://github.com/jeevbatops)
 
-Project: [InsightAI](https://github.com/jeevbatops/InsightAI)
+**Project Repository:** [InsightAI](https://github.com/jeevbatops/InsightAI)
+
+---
+
+*InsightAI — Turning Sales Data into Business Decisions.*
